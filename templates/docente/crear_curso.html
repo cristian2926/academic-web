@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Crear Curso - Sistema Educativo{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">
+                    <i class="fas fa-plus-circle"></i> Crear Nuevo Curso
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('crear_curso') }}">
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre del Curso</label>
+                        <input type="text" class="form-control" id="nombre" name="nombre" 
+                               placeholder="Ej: Programación Python, Matemáticas Avanzadas" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="descripcion" class="form-label">Descripción del Curso</label>
+                        <textarea class="form-control" id="descripcion" name="descripcion" 
+                                  rows="4" placeholder="Describe los objetivos y contenido del curso..." required></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('docente_cursos') }}" class="btn btn-secondary me-md-2">
+                            <i class="fas fa-arrow-left"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Crear Curso
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

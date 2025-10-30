@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Estudiante - Sistema Educativo{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="fas fa-tachometer-alt"></i> Dashboard Estudiante</h2>
+        <p class="text-muted">Bienvenido, {{ session.user_nombre }}</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>{{ total_cursos }}</h4>
+                        <p>Cursos Inscritos</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-book fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-book"></i> Mis Cursos Recientes</h5>
+            </div>
+            <div class="card-body">
+                {% if cursos_recientes %}
+                <div class="row">
+                    {% for curso in cursos_recientes %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-title">{{ curso.nombre }}</h6>
+                                <p class="card-text text-muted small">{{ curso.descripcion }}</p>
+                                <p class="card-text"><small>Docente: {{ curso.docente }}</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted">No estás inscrito en ningún curso.</p>
+                <a href="{{ url_for('inscribir_curso') }}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Inscribirse en un curso
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-rocket"></i> Acciones Rápidas</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('estudiante_cursos') }}" class="btn btn-outline-primary">
+                        <i class="fas fa-book"></i> Ver Todos mis Cursos
+                    </a>
+                    <a href="{{ url_for('estudiante_notas') }}" class="btn btn-outline-success">
+                        <i class="fas fa-chart-bar"></i> Ver Mis Notas
+                    </a>
+                    <a href="{{ url_for('inscribir_curso') }}" class="btn btn-outline-info">
+                        <i class="fas fa-plus"></i> Inscribirse en Curso
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Mis Notas - Sistema Educativo{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="fas fa-chart-bar"></i> Mis Notas</h2>
+        <p class="text-muted">Consulta tus calificaciones por curso</p>
+    </div>
+</div>
+
+{% if promedio > 0 %}
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card bg-light">
+            <div class="card-body text-center">
+                <h3 class="card-title">Promedio General</h3>
+                <div class="display-4 text-primary fw-bold">{{ "%.2f"|format(promedio) }}</div>
+                <p class="text-muted">de 20.00 puntos</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-list"></i> Detalle de Notas por Curso
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if notas %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Curso</th>
+                                <th>Docente</th>
+                                <th>Nota</th>
+                                <th>Actualizado</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for nota in notas %}
+                            <tr>
+                                <td>
+                                    <strong>{{ nota.curso }}</strong>
+                                </td>
+                                <td>{{ nota.docente }}</td>
+                                <td>
+                                    <span class="badge {% if nota.nota >= 13 %}bg-success{% else %}bg-warning{% endif %} fs-6">
+                                        {{ nota.nota }}
+                                    </span>
+                                </td>
+                                <td>{{ nota.fecha_actualizacion.strftime('%d/%m/%Y %H:%M') }}</td>
+                                <td>
+                                    {% if nota.nota >= 13 %}
+                                    <span class="badge bg-success">Aprobado</span>
+                                    {% else %}
+                                    <span class="badge bg-warning">En proceso</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-chart-bar fa-3x text-muted mb-3"></i>
+                    <h4 class="text-muted">No tienes notas registradas</h4>
+                    <p class="text-muted">Las notas aparecerán aquí cuando los docentes las publiquen</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
